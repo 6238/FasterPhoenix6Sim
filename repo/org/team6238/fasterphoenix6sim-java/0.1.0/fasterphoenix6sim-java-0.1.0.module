@@ -1,0 +1,100 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.team6238",
+    "module": "fasterphoenix6sim-java",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.4.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "fasterphoenix6sim-java-0.1.0.jar",
+          "url": "fasterphoenix6sim-java-0.1.0.jar",
+          "size": 24996,
+          "sha512": "11fc9836cb0bbe8b141da76b7cc26361b0b28ffdf4b5b378689ceefde70a09de892bcb35aa7135d71d87d28b00a30e32143d58a52d719d1f1c959dafbf40875a",
+          "sha256": "d3ba646bb42fa1e72d242dd3fddc8f7f6679e9a905e05050010e770bd04236b2",
+          "sha1": "4ef177c6c1c062d14754ad823659b1de6f542358",
+          "md5": "fb632b9786b7b64f6e3165a1345e6d55"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "fasterphoenix6sim-java-0.1.0.jar",
+          "url": "fasterphoenix6sim-java-0.1.0.jar",
+          "size": 24996,
+          "sha512": "11fc9836cb0bbe8b141da76b7cc26361b0b28ffdf4b5b378689ceefde70a09de892bcb35aa7135d71d87d28b00a30e32143d58a52d719d1f1c959dafbf40875a",
+          "sha256": "d3ba646bb42fa1e72d242dd3fddc8f7f6679e9a905e05050010e770bd04236b2",
+          "sha1": "4ef177c6c1c062d14754ad823659b1de6f542358",
+          "md5": "fb632b9786b7b64f6e3165a1345e6d55"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "fasterphoenix6sim-java-0.1.0-sources.jar",
+          "url": "fasterphoenix6sim-java-0.1.0-sources.jar",
+          "size": 14314,
+          "sha512": "f0356237ab31ddf8047e7281c8b8d92fb7b87acd71279cde1b5b8306ef7ad3862b2f167a671d7892b02366cb4e3e2b01b7aa2fbb5631de15060dba1727f40b15",
+          "sha256": "48e2a0400a09b55ac301adee4c76ee4f7ad24e1673819f3b3f4bf05d5199ecb7",
+          "sha1": "5a2105e40f0251acf2e6e410cef9baa54833b55d",
+          "md5": "4c2c232c29fbf8aec98a61d9a6b6ac66"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "fasterphoenix6sim-java-0.1.0-javadoc.jar",
+          "url": "fasterphoenix6sim-java-0.1.0-javadoc.jar",
+          "size": 4171933,
+          "sha512": "b574fced36da52eed1445d8d74b43eff0a4c89d03d0f5f9bc6fa1970932dacda2012a0c8a0992928b355ac0230d2b74362cbb3a42e0292241101c826ccc10c8d",
+          "sha256": "95ebb960a46da4e390ba27c514fcbf2e458a9701596e88d75c7cdc53271dc2ed",
+          "sha1": "426f85d785109c10b70ac38ec8a92f0f12adec46",
+          "md5": "0d8e625a188908d78d78585b01f85502"
+        }
+      ]
+    }
+  ]
+}
