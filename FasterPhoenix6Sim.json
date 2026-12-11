@@ -1,0 +1,28 @@
+{
+  "fileName": "FasterPhoenix6Sim.json",
+  "name": "FasterPhoenix6Sim",
+  "version": "0.1.0",
+  "wpilibYear": "2027_alpha7",
+  "uuid": "0e76dd84-d478-4ee1-9d63-6580fc5fb9ce",
+  "mavenUrls": [
+    "https://6238.github.io/FasterPhoenix6Sim/repo"
+  ],
+  "jsonUrl": "https://6238.github.io/FasterPhoenix6Sim/FasterPhoenix6Sim.json",
+  "javaDependencies": [
+    {
+      "groupId": "org.team6238",
+      "artifactId": "fasterphoenix6sim-java",
+      "version": "0.1.0"
+    }
+  ],
+  "jniDependencies": [],
+  "cppDependencies": [],
+  "requires": [
+    {
+      "uuid": "e995de00-2c64-4df5-8831-c1441420ff19",
+      "errorMessage": "FasterPhoenix6Sim needs Phoenix 6.",
+      "offlineFileName": "Phoenix6-frc2027-latest.json",
+      "onlineUrl": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/latest/Phoenix6-frc2027-latest.json"
+    }
+  ]
+}

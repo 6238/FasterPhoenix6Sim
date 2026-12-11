@@ -1,0 +1,82 @@
+plugins {
+    id "java-library"
+    id "maven-publish"
+    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-7"
+    id "com.diffplug.spotless" version "8.6.0"
+}
+
+group = "org.team6238"
+version = "0.1.0"
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+    withSourcesJar()
+    withJavadocJar()
+}
+
+// Teams bring their own WPILib and Phoenix, so neither is bundled
+dependencies {
+    compileOnly wpi.java.deps.wpilib()
+    compileOnly wpi.java.vendor.java()
+
+    testImplementation wpi.java.deps.wpilib()
+    testImplementation wpi.java.vendor.java()
+    nativeRelease wpi.java.deps.wpilibJniRelease(wpi.platforms.desktop)
+    nativeRelease wpi.java.vendor.jniRelease(wpi.platforms.desktop)
+    simulationRelease wpi.sim.enableRelease()
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform { excludeTags 'calibrate' }
+}
+
+// Records Phoenix's simulated motors for MotorCalibrationTest. About 10 minutes.
+tasks.register('recordMotors', Test) {
+    description = 'Records Phoenix motors for MotorCalibrationTest'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform { includeTags 'calibrate' }
+    outputs.upToDateWhen { false }
+    testLogging.showStandardStreams = true
+    systemProperty 'only', findProperty('only') ?: ''
+}
+
+wpi.java.configureTestTasks(test)
+wpi.java.configureTestTasks(tasks.recordMotors)
+
+javadoc {
+    options.addBooleanOption('Xdoclint:none', true)
+}
+
+publishing {
+    publications {
+        java(MavenPublication) {
+            artifactId = "fasterphoenix6sim-java"
+            from components.java
+        }
+    }
+    repositories {
+        maven {
+            name = "local"
+            url = layout.buildDirectory.dir("repo")
+        }
+    }
+}
+
+spotless {
+    java {
+        target fileTree(".") {
+            include "**/*.java"
+            exclude "**/build/**"
+        }
+        googleJavaFormat()
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}

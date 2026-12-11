@@ -1,0 +1,39 @@
+name: Publish
+
+# Push a tag like v0.1.0 to publish that version to GitHub Pages
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: ./gradlew build publish
+      - name: Add to the gh-pages branch
+        run: |
+          git fetch origin gh-pages || true
+          if git rev-parse --verify origin/gh-pages >/dev/null 2>&1; then
+            git worktree add pages origin/gh-pages
+          else
+            git worktree add --detach pages
+            git -C pages rm -rq .
+          fi
+          mkdir -p pages/repo
+          cp -r build/repo/. pages/repo/
+          cp FasterPhoenix6Sim.json pages/
+          touch pages/.nojekyll
+          cd pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish ${GITHUB_REF_NAME}"
+          git push origin HEAD:gh-pages
