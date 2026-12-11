@@ -25,7 +25,8 @@ jobs:
             git worktree add pages origin/gh-pages
           else
             git worktree add --detach pages
-            git -C pages rm -rq .
+            git -C pages checkout -q --orphan gh-pages
+            git -C pages rm -rfq .
           fi
           mkdir -p pages/repo
           cp -r build/repo/. pages/repo/
@@ -36,4 +37,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "Publish ${GITHUB_REF_NAME}"
-          git push origin HEAD:gh-pages
+          git push origin HEAD:refs/heads/gh-pages
